@@ -122,7 +122,7 @@ An attribute is an instance of a vertex buffer.
 
 Here are some simple example to understand how this works:
 
-- Input Tree
+- **Input Tree**
   - **Mat4 'view'** _the matrix containing the camera position_
   - **Mat4 'projection'** _the matrix containing the camera projection_
   - **Container** _this is going to contain the information to draw a cube_
@@ -138,7 +138,7 @@ Here are some simple example to understand how this works:
 
 This is a valid input tree: it complies with all the rules defined above.
 
-- Input Tree
+- **Input Tree**
   - **Mat4 'view'** _the matrix containing the camera position_
   - **Mat4 'projection'** _the matrix containing the camera projection_
   - **Container** _this is going to contain the information to draw a cube_
