@@ -109,13 +109,14 @@ If you instantiate a data container, all of its sons will be instantiated.
 You have to name the inputs so that you can use them in the shader. The default input names are "uniformData" followed by the unique ID of the instance.
 
 There are seven simple rules to create the tree:
- 1. All the uniforms needs to be filled for all the draw calls
- 2. A uniform can be set only once per level in the tree
- 3. If a uniform is set in two different levels of the tree, the deeper one overwrites the other and they must have the same type
- 4. All the attributes must be filled for each draw call in the tree (therefore, if an attribute is present at one depth, all the other relevant attributes must also be present)
- 5. All the vertex buffers must have the same number of vertices for the same draw call
- 6. In case of indexed rendering, the index buffer must not contain any index higher than the number of vertices in the other vertex buffers
- 7. There can only be one index buffer per draw call
+
+1. All the uniforms needs to be filled for all the draw calls
+2. A uniform can be set only once per level in the tree
+3. If a uniform is set in two different levels of the tree, the deeper one overwrites the other and they must have the same type
+4. All the attributes must be filled for each draw call in the tree (therefore, if an attribute is present at one depth, all the other relevant attributes must also be present)
+5. All the vertex buffers must have the same number of vertices for the same draw call
+6. In case of indexed rendering, the index buffer must not contain any index higher than the number of vertices in the other vertex buffers
+7. There can only be one index buffer per draw call
 
 A draw call is a set of vertex buffers (that can be coupled with an index buffer) instantiated at the same level in the tree.
 An attribute is an instance of a vertex buffer.
