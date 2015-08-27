@@ -1,6 +1,6 @@
 Welcome to the ShaderEditor wiki!
 
-This wiki will help you understanding how this ShaderEditor software is working.
+This wiki will help you understanding how this ShaderEditor software works.
 
 # The Basics
 
