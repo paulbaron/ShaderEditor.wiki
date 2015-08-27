@@ -69,7 +69,7 @@ Here you can see that an Index Buffer of type "IcoSphere index (2 recursions)" m
 
 ### Render Textures
 The render Textures UI is used to configure all the aspects of the created texture.
-The pixel format determines what is the format of each pixel of the texture.
+The pixel format determines what the format of each pixel of the texture is.
 For example, GL_RGBA8 means 8 bits per component with four components.
 You can also choose to create a depth texture or a depth stencil texture.
 Then you can choose the size of your texture, its magnification and minification filters and the way it is wrapped when the texture coordinates are bigger than 1 or/and smaller than 0.
