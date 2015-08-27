@@ -195,10 +195,10 @@ Here is an example of OpenGL configuration. The blend mode is set to "Additive" 
 ### The Visualizer
 
 By pressing on the "Reload Visual" button, the visualizer will render all the render passes until it reaches the one you are working on, and it will display the selected output on the panel.
-It means you can at all moment display any output of any render pass just by selecting the render pass and the output you want and clicking on this button.
+It means you can at all moment display any output of any render pass just by selecting the render pass and the output you want by clicking on this button.
 
 # File Loading and Saving
 
-You can easily save and load some project by clicking in the "project" button on the menu bar and then save or load.
+You can easily save and load some project by clicking in the "project" button on the menu bar and then "save" or "load".
 
 Some samples are given with the released version, you can try to load them, select the last render pass and click on "Reload Visual" to see the final result.
