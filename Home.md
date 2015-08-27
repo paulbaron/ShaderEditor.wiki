@@ -23,15 +23,15 @@ The only time you will have to code will be to implement your vertex and fragmen
 
 This render pass system makes it very easy to implement complex graphical effects.
 For example, a render pass can draw the geometry in some buffers that can later be used to compute different post processes.
-This principle is called deferred rendering, in opposition with the forward rendering which draw the geometry at the same time as it computes the different effects.
+This principle is called deferred rendering, in opposition with the forward rendering which draws the geometry at the same time as it computes the different effects.
 
 # The Main Panels
 
 ## Overview
 When you first open the ShaderEditor software, you will see three panels.
-On the left side of the window, you will find the render pass manager panel which allow you to create new render pass and select the render pass you want to work with.
+On the left side of the window, you will find the render pass manager panel which allows you to create new render passes and select the render pass you want to work with.
 In the middle, there is the render pass editor. This will allow you to edit the render pass that is currently selected in the render pass manager.
-On the right, there is the data structure manager, which will allow you to create new data structures that you can then give as an input or output of a render pass.
+On the right, you will find the data structure manager, which will allow you to create new data structures that you can then give as an input or output of a render pass.
 
 ![panels](https://cloud.githubusercontent.com/assets/5550866/9516252/586da6c0-4c9f-11e5-82c7-377fb64d86df.png)
 
@@ -44,7 +44,7 @@ Here is a list of the different data structures and their uses:
 - **Render Texture:** this data structure can be used as an input for a shader as well as for an output. You can for example draw in a render texture in a render pass and then use what you have drawn as a texture in another render pass.
 - **Loaded Texture:** this represents a texture loaded from an image file on your disk.
 - **Float:** this is a floating point component that can be given as an input to a render pass.
-- **Vec2, Vec3, Vec4:** this are vectorial components that can be given as an input to a render pass.
+- **Vec2, Vec3, Vec4:** these are vectorial components that can be given as an input to a render pass.
 - **Mat4:** this is a matrix that can be given as an input to a render pass. It is usually used to apply 3D transformations.
 
 To create a new data, just select which data you want to create and click on the "Create Data" button.
