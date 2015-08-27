@@ -176,7 +176,7 @@ To write in the output textures, you simply have to store the data (vec4) you wa
 
 ![code write buffer](https://cloud.githubusercontent.com/assets/5550866/9518236/3d78c06c-4cad-11e5-9db3-7bbe025b6a03.png)
 
-It is also possible to use some snippets of code. You just have to choose a function to create in the combo box just under the text editor and click on "Add Snippet".
+It is also possible to use some snippets of code. You just have to choose a function to create in the combo box under the text editor and click on "Add Snippet".
 This will add the definition of the selected function above the code your are currently working on.
 
 ![snippet](https://cloud.githubusercontent.com/assets/5550866/9518354/0c99f1c2-4cae-11e5-96ea-8ddba616d8c4.png)
