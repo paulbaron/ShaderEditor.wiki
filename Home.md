@@ -72,7 +72,7 @@ The render Textures UI is used to configure all the aspects of the created textu
 The pixel format determines what the format of each pixel of the texture is.
 For example, GL_RGBA8 means 8 bits per component with four components.
 You can also choose to create a depth texture or a depth stencil texture.
-Then you can choose the size of your texture, its magnification and minification filters and the way it is wrapped when the texture coordinates are bigger than 1 or/and smaller than 0.
+Then you can choose the size of your texture, its magnification and minification filters and the way it is wrapped when the texture coordinates are bigger than 1 and/or smaller than 0.
 
 ### Loaded Textures
 When selecting a loaded texture, you will see a thumbnail and a button "Load Texture" as well as some parameters which are similar to the render texture ones. You can click on the "Load Texture" button and choose a texture on your disk to be loaded. It can then be used as an input to a render pass.
