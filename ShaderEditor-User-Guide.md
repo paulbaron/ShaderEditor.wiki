@@ -172,7 +172,7 @@ You can now finally code your shader. You have two tabs that are made to write y
 
 You can get all the inputs you have defined in your input tree in the code and write in the output textures.
 
-To write in the output textures, you just have to store the data (vec4) you want to write in ColorN, where N is the identifier of the color output you want to write in.
+To write in the output textures, you simply have to store the data (vec4) you want to write in ColorN, where N is the identifier of the color output you want to write in.
 
 ![code write buffer](https://cloud.githubusercontent.com/assets/5550866/9518236/3d78c06c-4cad-11e5-9db3-7bbe025b6a03.png)
 
