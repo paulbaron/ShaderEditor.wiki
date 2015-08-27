@@ -37,15 +37,15 @@ On the right, there is the data structure manager, which will allow you to creat
 
 ## The Data Structure Manager
 Here is a list of the different data structures and their uses:
-- Data Container: just an empty entity that can contain any data structures. It is useful to organize the projects and instantiate quickly a set of data.
-- Vec2 Vertex Buffer: this is an array of 2D points. It can be useful to set some texture coordinates to a 3D mesh or for 2D rendering.
-- Vec3 Vertex Buffer: this is an array of 3D points. It can be used to contain the 3D points of a mesh, or for example its normals or colors...
-- Index Buffer: this is used in combination with a vec2 or vec3 vertex buffer to describe in what order the points will be drawn.
-- Render Texture: this data structure can be used as an input for a shader as well as for an output. You can for example draw in a render texture in a render pass and then use what you have drawn as a texture in another render pass.
-- Loaded Texture: this represents a texture loaded from an image file on your disk.
-- Float: this is a floating point component that can be given as an input to a render pass.
-- Vec2, Vec3, Vec4: this are vectorial components that can be given as an input to a render pass.
-- Mat4: this is a matrix that can be given as an input to a render pass. It is usually used to apply 3D transformations.
+- **Data Container:** just an empty entity that can contain any data structures. It is useful to organize the projects and instantiate quickly a set of data.
+- **Vec2 Vertex Buffer:** this is an array of 2D points. It can be useful to set some texture coordinates to a 3D mesh or for 2D rendering.
+- **Vec3 Vertex Buffer:** this is an array of 3D points. It can be used to contain the 3D points of a mesh, or for example its normals or colors...
+- **Index Buffer:** this is used in combination with a vec2 or vec3 vertex buffer to describe in what order the points will be drawn.
+- **Render Texture:** this data structure can be used as an input for a shader as well as for an output. You can for example draw in a render texture in a render pass and then use what you have drawn as a texture in another render pass.
+- **Loaded Texture:** this represents a texture loaded from an image file on your disk.
+- **Float:** this is a floating point component that can be given as an input to a render pass.
+- **Vec2, Vec3, Vec4:** this are vectorial components that can be given as an input to a render pass.
+- **Mat4:** this is a matrix that can be given as an input to a render pass. It is usually used to apply 3D transformations.
 
 To create a new data, just select which data you want to create and click on the "Create Data" button.
 The data will then appear in the list, and you can now select it and its UI will appear on the bottom of the list.
