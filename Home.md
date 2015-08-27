@@ -78,7 +78,7 @@ Then you can choose the size of your texture, its magnification and minification
 When selecting a loaded texture, you will see a thumbnail and a button "Load Texture" as well as some parameters which are similar to the render texture ones. You can click on the "Load Texture" button and choose a texture on your disk to be loaded. It can then be used as an input to a render pass.
 
 ### Float, Vec2, Vec3, Vec4
-This data structures are very basic and just allow you to set values as inputs to the render pass. You will see editable spin boxes that you can edit when selecting this data structures.
+These data structures are very basic and allow you to set values as inputs to the render pass. You will see editable spin boxes that you can edit when selecting these data structures.
 
 ### Mat4
 This is also a basic data structure that can be passed as input.
@@ -98,7 +98,7 @@ The render pass editor is divided in four panels
 
 ![render pass editor](https://cloud.githubusercontent.com/assets/5550866/9517270/ae989756-4ca6-11e5-8931-67f47b60d357.png)
 
-### The input tree
+### The Input Tree
 The input tree is used to pass data structures to the render pass.
 The tree is traversed from the root to the leafs, and each time a vertex buffer is found, it is rendered.
 
