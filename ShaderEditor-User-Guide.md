@@ -1,5 +1,7 @@
 Welcome to the ShaderEditor wiki!
 
+![beautiful](https://cloud.githubusercontent.com/assets/5550866/9519802/dba10414-4cb9-11e5-8295-af281f51bb59.png)
+
 This wiki will help you understanding how this ShaderEditor software works.
 
 # The Basics
@@ -149,7 +151,7 @@ This is a valid input tree: it complies with all the rules defined above.
     - **Loaded Texture 'diffuse'** _the texture of the plane_
     - **Mat4 'model'** _the model matrix of the plane_
 
-This one is not valid, the second draw call does not have a 'uv' vertex buffer, the rule n°4 is not fulfilled. This will show an error message in the software.
+This is not a valid input tree, the second draw call does not have a 'uv' vertex buffer, the rule n°4 is not fulfilled. This will show an error message in the software.
 
 ![plane box](https://cloud.githubusercontent.com/assets/5550866/9517927/24df4410-4cab-11e5-92b0-9943a3009fa7.png)
 
@@ -158,7 +160,7 @@ The example explained above with the corresponding rendering.
 ### The Outputs
 
 To be able to visualize your rendering, you will need to draw your render pass in a render texture.
-This is very easy, you just have to select the render texture you want to draw in the data structures manager and click on the output in which you want to bind it. If you want to be able to activate the depth test, you will also have to set a depth texture as an output.
+This is very easy, you just have to select the render texture you want to draw in the data structures' manager and click on the output to which you want to bind it. If you want to be able to activate the depth test, you will also have to set a depth texture as an output.
 
 ![output binding](https://cloud.githubusercontent.com/assets/5550866/9518105/204a9d18-4cac-11e5-995f-8c694cfff2d8.png)
 
