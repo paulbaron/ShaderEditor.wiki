@@ -102,7 +102,7 @@ The render pass editor is divided in four panels
 The input tree is used to pass data structures to the render pass.
 The tree is traversed from the root to the leafs, and each time a vertex buffer is found, it is rendered.
 
-To set an input, you just have to select the data you want as an input in the data structure manager and click on the instantiate button. It will then appear in the input tree.
+To set an input, you just have to select the data you want as an input in the data structure manager and click on the "Instantiate" button. It will then appear in the input tree.
 If you instantiate a data container, all of its sons will be instantiated.
 You have to name the inputs so that you can use them in the shader. The default input names are "uniformData" followed by the unique ID of the instance.
 
