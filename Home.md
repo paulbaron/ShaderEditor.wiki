@@ -174,4 +174,28 @@ To write in the output textures, you just have to store the data you want to wri
 
 ![code write buffer](https://cloud.githubusercontent.com/assets/5550866/9518236/3d78c06c-4cad-11e5-9db3-7bbe025b6a03.png)
 
+It is also possible to use some snippets of code. You just have to choose a function to create in the combo box just under the text editor and click on "Add Snippet".
+This will add the definition of the selected function above the code your are currently working on.
+
+![snippet](https://cloud.githubusercontent.com/assets/5550866/9518354/0c99f1c2-4cae-11e5-96ea-8ddba616d8c4.png)
+Random function snippet
+
 ### The OpenGL State
+
+The last tab next to the code editor is the OpenGL state editor.
+This will allow you to choose the configuration of your render pass, for example choosing to activate or not the depth test or the face culling, or change the blend mode.
+
+![blend mode](https://cloud.githubusercontent.com/assets/5550866/9518464/c9175380-4cae-11e5-9403-80fea4cf8603.png)
+
+Here is an example of OpenGL configuration. The blend mode is set to additive so that multiple lights can be drawn in the same render pass.
+
+### The Visualizer
+
+By pressing on the "Reload Visual" button, you will render all the render pass until the one you are working on, and it will display the selected output on the panel.
+It means you can at all moment check any output of any render pass just by selecting the render pass and the output you want and clicking on this button.
+
+# File Loading and Saving
+
+You can easily save and load some project by clicking in the "project" button on the menu bar and then save or load.
+
+Some samples are given with the released version, you can try to load them, select the last render pass and click on "Reload Visual" to see the final result.
