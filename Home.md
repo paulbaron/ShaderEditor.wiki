@@ -190,11 +190,11 @@ This will allow you to choose the configuration of your render pass, for example
 
 ![blend mode](https://cloud.githubusercontent.com/assets/5550866/9518464/c9175380-4cae-11e5-9403-80fea4cf8603.png)
 
-Here is an example of OpenGL configuration. The blend mode is set to additive so that multiple lights can be drawn in the same render pass.
+Here is an example of OpenGL configuration. The blend mode is set to "Additive" so that multiple lights can be drawn in the same render pass.
 
 ### The Visualizer
 
-By pressing on the "Reload Visual" button, you will render all the render pass until the one you are working on, and it will display the selected output on the panel.
+By pressing on the "Reload Visual" button, the visualizer will render all the render pass until it reaches the one you are working on, and it will display the selected output on the panel.
 It means you can at all moment check any output of any render pass just by selecting the render pass and the output you want and clicking on this button.
 
 # File Loading and Saving
