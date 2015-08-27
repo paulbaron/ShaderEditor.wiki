@@ -139,12 +139,12 @@ This is a valid input tree: it complies with all the rules defined above.
 - Input Tree
   - **Mat4 'view'** _the matrix containing the camera position_
   - **Mat4 'projection'** _the matrix containing the camera projection_
-  - **Container** _this is going to contain the informations to draw a cube_
+  - **Container** _this is going to contain the information to draw a cube_
     - **Vec3 Vertex Buffer 'position'** _the vertices of the cube_
     - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the cube_
     - **Loaded Texture 'diffuse'** _the texture of the cube_
     - **Mat4 'model'** _the model matrix of the cube_
-  - **Container** _this is going to contain the informations to draw a plane_
+  - **Container** _this is going to contain the information to draw a plane_
     - **Vec3 Vertex Buffer 'position'** _the vertices of the plane_
     - **Loaded Texture 'diffuse'** _the texture of the plane_
     - **Mat4 'model'** _the model matrix of the plane_
