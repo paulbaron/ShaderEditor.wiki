@@ -109,7 +109,7 @@ You have to name the inputs so that you can use them in the shader. The default 
 There are seven simple rules to create the tree:
 1- All the uniforms needs to be filled for all the draw calls
 2- A uniform can be set only once per level in the tree
-3- If a uniform is set in two different levels of the tree, the deeper one overwrite the other and they must have the same type
+3- If a uniform is set in two different levels of the tree, the deeper one overwrites the other and they must have the same type
 4- All the attributes must be filled for each draw call in the tree (so if an attribute is present at one depth, all the other relevant attributes must also be there)
 5- All the vertex buffers must have the same number of vertices for the same draw call
 6- In case of indexed rendering, the index buffer must not contain any index higher than the number of vertices in the other vertex buffers
