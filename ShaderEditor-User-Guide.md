@@ -115,7 +115,7 @@ There are seven simple rules to create the tree:
 6- In case of indexed rendering, the index buffer must not contain any index higher than the number of vertices in the other vertex buffers
 7- There can only be one index buffer per draw call
 
-A draw call is a set of vertex buffers with sometimes an index buffer instantiated at the same level in the tree.
+A draw call is a set of vertex buffers (that can be coupled with an index buffer) instantiated at the same level in the tree.
 An attribute is an instance of a vertex buffer.
 
 Here are some simple example to understand how this works:
@@ -123,12 +123,12 @@ Here are some simple example to understand how this works:
 - Input Tree
   - **Mat4 'view'** _the matrix containing the camera position_
   - **Mat4 'projection'** _the matrix containing the camera projection_
-  - **Container** _this is going to contain the informations to draw a cube_
+  - **Container** _this is going to contain the information to draw a cube_
     - **Vec3 Vertex Buffer 'position'** _the vertices of the cube_
     - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the cube_
     - **Loaded Texture 'diffuse'** _the texture of the cube_
     - **Mat4 'model'** _the model matrix of the cube_
-  - **Container** _this is going to contain the informations to draw a plane_
+  - **Container** _this is going to contain the information to draw a plane_
     - **Vec3 Vertex Buffer 'position'** _the vertices of the plane_
     - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the plane_
     - **Loaded Texture 'diffuse'** _the texture of the plane_
