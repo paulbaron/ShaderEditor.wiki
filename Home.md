@@ -7,7 +7,7 @@ This wiki will help you understanding how this ShaderEditor software works.
 ## What is this software made for?
 The main goal of this software is to provide a tool to create advanced real time 3D effects.
 You can very quickly prototype new rendering techniques and try your algorithm before including them in a real 3D engine.
-This software can also be used as a support to learn real time 3D rendering and shaders, as you will be able to focus only on the interesting part of the programming, and not pay attention to the tedious OpenGL calls at all.
+This software can also be used as a support to learn real time 3D rendering and shaders, as you will be able to focus only on the interesting part of the programming, and not pay attention to the tedious OpenGL calls.
 
 ## The Render Pass System
 This software is based on the concept of render pass.
