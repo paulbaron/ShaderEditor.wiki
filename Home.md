@@ -1,0 +1,177 @@
+Welcome to the ShaderEditor wiki!
+
+This wiki will help you understanding how this ShaderEditor software is working.
+
+# The Basics
+
+## What is this software made for?
+The main goal of this software is to provide a tool to create advanced real time 3D effects.
+You can very quickly prototype new rendering techniques and try your algorithm before including them in a real 3D engine.
+This software can also be used as a support to learn real time 3D rendering and shaders, as you will be able to only focus on the interesting part of the programming, and not care about the OpenGL calls at all.
+
+## The Render Pass System
+This software is based on the concept of render pass.
+A render pass is basically a step in the rendering of a frame.
+In the software, a render pass is defined by:
+- A vertex shader
+- A fragment shader
+- An input tree
+- A list of outputs
+- An OpenGL state
+
+The only time you will have to code will be to implement your vertex and fragment shader. Otherwise, everything is handled by a user interface that will be explained later.
+
+This render pass system makes it very easy to implement complex graphical effects.
+For example, a render pass can draw the geometry in some buffers that can later be used to compute different post process.
+This principle is called deferred rendering, in opposition with the forward rendering which draw the geometry at the same time as it computes the different effects.
+
+# The Main Panels
+
+## Overview
+When you first open the ShaderEditor software, you will see three panels.
+On the left side of the window, you will find the render pass Manager panel which allow you to create new render pass and select the render pass you want to work with.
+On the Middle, there is the render pass editor. This will allow you to edit the render pass that is currently selected in the render pass manager.
+On the right, there is the data structure manager, which will allow you to create new data structure that you can then give as inputs or outputs of a render pass.
+
+![panels](https://cloud.githubusercontent.com/assets/5550866/9516252/586da6c0-4c9f-11e5-82c7-377fb64d86df.png)
+
+## The Data Structure Manager
+Here is a list of the different data structures and their uses:
+- Data Container: just an empty entity that can contain any data structures. It is useful to organize the projects and instantiate quickly a set of data.
+- Vec2 Vertex Buffer: this is an array of 2D points. It can be useful to set some texture coordinates to a 3D mesh or for 2D rendering.
+- Vec3 Vertex Buffer: this is an array of 3D points. It can be used to contain the 3D points for a mesh, or its normals, color...
+- Index Buffer: this is used in combinaison with a Vec2 or Vec3 Vertex Buffer to describe in what order the points will be drawn.
+- Render Texture: this data structure can be used as an input for a shader as well as for an output. You can for example draw in a Render Texture in a render pass and then use what you have drawn as a texture in another render pass.
+- Loaded Texture: this represents a texture loaded from an image file on your disk.
+- Float: this is a float component that can e given as an input to a render pass.
+- Vec2, Vec3, Vec4: this are vectorial components that can be given as an input to a render pass.
+- Mat4: this is a matrix that can be given as an input to a render pass. It is usually used to apply 3D transformations.
+
+To create a new data, just select which data you want to create and click on the "Create Data" button.
+The data will then appear in the list, and you can now select it and its UI will appear on the bottom of the list.
+You can see that each data has a "Save Changes" button. If you change the UI but you do not click on the "Save Changes" button, your modifications will not be taken into account. Remember to click on this button every time you are updating a data.
+You can also delete data by clicking on the "Delete Data" button. If you remove a container, all its sons will also be removed.
+
+### Containers
+When you select a container, you will see two buttons appearing: "Add Son" and "Remove Son".
+If you click on "Add Son" and then on another data, this data will be moved as a son of the selected container.
+If you click on "Remove Son" and then click on a data that is contained in the currently selected container, this data will be moved outside the container.
+
+![data tree](https://cloud.githubusercontent.com/assets/5550866/9516819/17e740e4-4ca3-11e5-899c-6ef10eea8ff0.png)
+
+### Vertex and Index Buffers
+On the vertex buffer and index buffer data, you will find a combo box that will allow you to choose from a list of presets. It makes it much more easy to instantiate a geometric shape for example, than typing each number one by one.
+Some of this presets go together. For example, if you create an indexed vertices shape, you will have to create the index buffer corresponding to be able to draw this data.
+In the future, The user will be able to load this buffers from 3D files.
+
+![vertex index](https://cloud.githubusercontent.com/assets/5550866/9516922/e3189880-4ca3-11e5-9258-fe0cce1ed1f7.png)
+Here you can see that an Index Buffer of type "IcoSphere index (2 recursions)" matches a Vertex Buffer of type "Icosphere indexed Vertices (2 recursions)".
+
+### Render Textures
+The render Textures UI is used to configure all the aspects of the created texture.
+The pixel format determines what is the format of each pixel of the texture.
+For example, GL_RGBA8 means 8 bits per component with four components.
+You can also choose to create a depth texture or a depth stencil texture in combo box.
+Then you can choose the size of your texture, its magnification and minification filters and the way it is wrapped when the texture coordinates are bigger than 1 and smaller than 0.
+
+### Loaded Textures
+When selecting a loaded texture, you will see a thumbnail and a button "Load Texture" as well as some parameters similar to the render texture. You can click on the "Load Texture" button and choose a texture on your disk to be loaded. It can then be used as an input to a render pass.
+
+### Float, Vec2, Vec3, Vec4
+This data structures are very basic and just allow you to set values as inputs to the render pass. You will see editable spin boxes that you can edit appearing when selecting this data structures.
+
+### Mat4
+This is also a basic data structure that can be passed as input.
+You can choose what kind of matrix you want and configure it to be either a view, projection or simple transformation matrix.
+
+## The Render Pass
+
+To create a render pass, click on the button "Create Render Pass" on the render pass manager panel.
+You will see your new render pass appearing in the list.
+Select it and the render pass editor panel will then be activated.
+
+The render pass editor is divided in four panels
+- The input panel
+- the output panel
+- The code and configuration panel
+- The visualizer
+
+![render pass editor](https://cloud.githubusercontent.com/assets/5550866/9517270/ae989756-4ca6-11e5-8931-67f47b60d357.png)
+
+### The input tree
+The input tree is used to pass data structures to the render pass.
+The tree is traversed from the root to the leafs, and each time a vertex buffer is found, it is rendered.
+
+To set an input, you just have to select the data you want as an input in the data structure manager and click on the instantiate button. It will then appear in the input tree.
+If you instantiate a data container, all of its sons will be instantiated.
+You have to name the inputs so that you can use them in the shader. The default input names are "uniformData" followed by the unique ID of the instance.
+
+There are some simple rules to create the tree:
+1- All the uniforms needs to be filled for all the draw calls
+2- A uniform can be set only once per level in the tree
+3- If a uniform is set in two different levels of the tree, the deeper one overwrite the other and they must have the same type
+4- All the attributes must be filled for each draw call in the tree (so if an attribute is present at one depth, all the other attributes needed must also be there)
+5- All the vertex buffers must have the same number of vertices for the same draw call
+6- In case of indexed rendering, the index buffer must not contain any index higher than the number of vertices in the other vertex buffers
+7- There can only be one index buffer per draw call
+
+A draw call is a set of vertex buffers with sometimes an index buffer instantiated at the same level in the tree.
+An attribute is an instance of a vertex buffer.
+
+Here are some simple example to understand how this works:
+
+- Input Tree
+  - **Mat4 'view'** _the matrix containing the camera position_
+  - **Mat4 'projection'** _the matrix containing the camera projection_
+  - **Container** _this is going to contain the informations to draw a cube_
+    - **Vec3 Vertex Buffer 'position'** _the vertices of the cube_
+    - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the cube_
+    - **Loaded Texture 'diffuse'** _the texture of the cube_
+    - **Mat4 'model'** _the model matrix of the cube_
+  - **Container** _this is going to contain the informations to draw a plane_
+    - **Vec3 Vertex Buffer 'position'** _the vertices of the plane_
+    - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the plane_
+    - **Loaded Texture 'diffuse'** _the texture of the plane_
+    - **Mat4 'model'** _the model matrix of the plane_
+
+This is a valid input tree: it complies with all the rules defined above.
+
+- Input Tree
+  - **Mat4 'view'** _the matrix containing the camera position_
+  - **Mat4 'projection'** _the matrix containing the camera projection_
+  - **Container** _this is going to contain the informations to draw a cube_
+    - **Vec3 Vertex Buffer 'position'** _the vertices of the cube_
+    - **Vec2 Vertex Buffer 'uv'** _the texture coordinates of the cube_
+    - **Loaded Texture 'diffuse'** _the texture of the cube_
+    - **Mat4 'model'** _the model matrix of the cube_
+  - **Container** _this is going to contain the informations to draw a plane_
+    - **Vec3 Vertex Buffer 'position'** _the vertices of the plane_
+    - **Loaded Texture 'diffuse'** _the texture of the plane_
+    - **Mat4 'model'** _the model matrix of the plane_
+
+This one is not valid, the second draw call does not have a 'uv' vertex buffer, the rule n°4 is not fulfilled. This will show an error message in the software.
+
+![plane box](https://cloud.githubusercontent.com/assets/5550866/9517927/24df4410-4cab-11e5-92b0-9943a3009fa7.png)
+
+The example cited above with the corresponding rendering.
+
+### The Outputs
+
+To be able to visualize your rendering, you will need to draw your render pass in a render texture.
+This is very easy, you just have to select the render texture you want to draw in in the data structures manager and click on the output in which you want to bind it. If you want to be able to activate the depth test, you will also have to set a depth texture as an output.
+
+![output binding](https://cloud.githubusercontent.com/assets/5550866/9518105/204a9d18-4cac-11e5-995f-8c694cfff2d8.png)
+
+The selected output in the table is the texture that is going to be displayed by the render pass visualizer.
+
+### The Shader Code
+
+You can now finally code your shader. You have two tabs that are made to write your code, one for the vertex shader and the other one for the fragment shader. It uses the version 150 of _GLSL_.
+
+You can get all the inputs you have defined in your input tree in the code and write in the output textures.
+
+To write in the output textures, you just have to store the data you want to write in ColorN, where N is the identifier of the color output you want to write in.
+
+![code write buffer](https://cloud.githubusercontent.com/assets/5550866/9518236/3d78c06c-4cad-11e5-9db3-7bbe025b6a03.png)
+
+### The OpenGL State
