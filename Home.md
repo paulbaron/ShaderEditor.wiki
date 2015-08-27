@@ -60,9 +60,9 @@ If you click on "Remove Son" and then click on a data that is contained in the c
 ![data tree](https://cloud.githubusercontent.com/assets/5550866/9516819/17e740e4-4ca3-11e5-899c-6ef10eea8ff0.png)
 
 ### Vertex and Index Buffers
-On the vertex buffer and index buffer data, you will find a combo box that will allow you to choose a preset from a list. It makes it much more easy to instantiate a geometric shape for example, than typing each number one by one.
-Some of this presets go together. For example, if you create an indexed vertices shape, you will have to create the corresponding index buffer to be able to draw this data.
-In the future, the user will be able to load this buffers from 3D files.
+On the vertex buffer and index buffer data, you will find a combo box that will allow you to choose a preset from a list. It makes it much easier to instantiate a geometric shape for example, than typing each number one by one.
+Some of these presets go together. For example, if you create an indexed vertices shape, you will have to create the corresponding index buffer to be able to draw this data.
+In the future, the user will be able to load these buffers from 3D files.
 
 ![vertex index](https://cloud.githubusercontent.com/assets/5550866/9516922/e3189880-4ca3-11e5-9258-fe0cce1ed1f7.png)
 Here you can see that an Index Buffer of type "IcoSphere index (2 recursions)" matches a Vertex Buffer of type "IcoSphere indexed Vertices (2 recursions)".
