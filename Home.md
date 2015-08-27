@@ -199,6 +199,6 @@ It means you can at all moment display any output of any render pass just by sel
 
 # File Loading and Saving
 
-You can easily save and load some project by clicking in the "project" button on the menu bar and then "save" or "load".
+You can easily save and load some projects by clicking in the "project" button on the menu bar and then "save" or "open".
 
 Some samples are given with the released version, you can try to load them, select the last render pass and click on "Reload Visual" to see the final result.
